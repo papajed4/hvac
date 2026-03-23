@@ -1,0 +1,1466 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@100..900&display=swap');
+
+.title-head {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 10;
+    font-style: italic;
+}
+
+.title-text {
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =====================
+   COLOR SYSTEM (LOCKED)
+===================== */
+
+:root {
+    --primary: #f59e0b;
+    /* HVAC Orange */
+    --bg: #ffffff;
+    --text: #111111;
+    --card: #ffffff;
+    --dark: #111;
+    --mute: #6b7280;
+    --soft-bg: #f8faf9;
+    --nav-bg: #ffffff;
+
+}
+
+[data-theme="dark"] {
+    --bg: #0b0b0b;
+    --text: #f5f5f5;
+    --card: #111111;
+}
+
+/* =====================
+   BRAND BUTTON OVERRIDE
+===================== */
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #e58f08;
+    /* slightly darker orange */
+    border-color: #e58f08;
+    color: #fff;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+/* =====================
+   GLOBAL
+===================== */
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding-top: 72px;
+    /* navbar height */
+}
+
+/* =====================
+   NAVBAR STYLE (FINAL)
+===================== */
+.nav-logo {
+    height: 60px;
+    /* PERFECT NAV SIZE */
+    width: auto;
+}
+
+.navbar-soft {
+    background-color: var(--nav-bg);
+    padding: 0.9rem 0;
+}
+
+/* Brand */
+.navbar-brand {
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+}
+
+/* Center nav links */
+.nav-center .nav-link {
+    font-weight: 500;
+    color: var(--dark);
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+/* Subtle hover underline (premium feel) */
+.nav-center .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-center .nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-center .nav-link:hover {
+    color: var(--dark);
+}
+
+/* CTA button like reference */
+.btn-cta-nav {
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* Icon buttons */
+.btn-icon {
+    border-radius: 999px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Call button in navbar */
+.btn-call-nav {
+    border-radius: 999px;
+    padding: 0.55rem 1.2rem;
+    font-size: 0.9rem;
+    border-color: var(--dark);
+    color: var(--dark);
+}
+
+.btn-call-nav:hover {
+    background-color: var(--dark);
+    color: #fff;
+}
+
+/* =====================
+   MOBILE CALL BAR
+===================== */
+
+.mobile-call-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    padding: 0.5rem;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1050;
+}
+
+/* =====================
+   HERO ALT STYLE
+===================== */
+
+.hero-alt {
+    background-color: var(--soft-bg);
+    /* space for fixed navbar */
+}
+
+.hero-alt-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.hero-alt-text {
+    margin-top: 1rem;
+    color: #555;
+    max-width: 480px;
+}
+
+/* CTA input */
+.hero-alt-cta .form-select {
+    width: 100%;
+    border-radius: 0.75rem;
+}
+
+.hero-alt-cta .btn {
+    border-radius: 0.75rem;
+}
+
+/* Benefits list */
+.hero-alt-list {
+    list-style: none;
+    padding: 0;
+}
+
+.hero-alt-list li {
+    margin-bottom: 0.5rem;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.hero-alt-list i {
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+/* Image card */
+.hero-alt-image-card {
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+}
+
+.hero-alt-image-card img {
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+}
+
+/* Badge */
+.hero-badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile adjustments */
+@media (max-width: 991px) {
+    .hero-alt {
+        padding-top: 6.5rem;
+    }
+
+    .hero-alt-cta {
+        flex-direction: column;
+    }
+}
+
+/* =====================
+   TRUST STRIP (ALT STYLE)
+===================== */
+
+.trust-strip-alt {
+    background-color: #f8faf9;
+    /* soft neutral */
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.trust-text {
+    color: #555;
+}
+
+/* Logos */
+.trust-logo-alt {
+    height: 26px;
+    width: auto;
+    opacity: 0.55;
+    filter: grayscale(100%);
+}
+
+/* Mobile tweak */
+@media (max-width: 576px) {
+    .trust-logo-alt {
+        height: 22px;
+    }
+}
+
+
+
+/* =====================
+   ABOUT US SECTION
+===================== */
+
+.about-section {
+    background-color: #ffffff;
+}
+
+/* Image Grid */
+.about-image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 180px);
+    gap: 1rem;
+}
+
+.about-image-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+/* Large image */
+.img-large {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+/* Small images */
+.img-top {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.img-bottom {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.img-bottom-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* Mobile adjustment */
+@media (max-width: 991px) {
+    .about-image-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    .img-large {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+}
+
+
+/* =====================
+   SERVICES (HOVER STYLE)
+===================== */
+
+.services-section {
+    background-color: #f8faf9;
+}
+
+.service-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s ease;
+}
+
+/* Icon */
+.service-icon {
+    width: 48px;
+    height: 48px;
+    background: #ecfeff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    color: var(--primary);
+    transition: all 0.35s ease;
+}
+
+/* Text */
+.service-text {
+    font-size: 0.9rem;
+    color: #555;
+    transition: color 0.35s ease;
+}
+
+.service-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--primary);
+    transition: color 0.35s ease;
+}
+
+/* 🔥 HOVER STATE */
+.service-card:hover {
+    background-color: var(--primary);
+    transform: translateY(-6px);
+}
+
+.service-card:hover h5,
+.service-card:hover .service-text,
+.service-card:hover .service-link {
+    color: #ffffff;
+}
+
+.service-card:hover .service-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* =====================
+   TRUST STATS (ORANGE)
+===================== */
+
+.trust-stats {
+    background-color: var(--primary);
+    /* ORANGE BG */
+    padding: 3rem 0;
+}
+
+.trust-stat h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    /* WHITE NUMBERS */
+    margin-bottom: 0.25rem;
+}
+
+.trust-stat p {
+    font-size: 0.85rem;
+    color: #ffffff;
+    /* WHITE TEXT */
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Vertical dividers (desktop only) */
+@media (min-width: 768px) {
+    .trust-stat:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* =====================
+   WHY CHOOSE US
+===================== */
+
+.why-section {
+    background-color: #f8faf9;
+}
+
+/* Card */
+.why-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    height: 100%;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+/* Image */
+.why-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+/* Icon */
+.why-icon {
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 155px;
+    left: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.35s ease;
+}
+
+.why-text {
+    font-size: 0.9rem;
+    color: #555;
+    transition: color 0.35s ease;
+}
+
+.why-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    transition: color 0.35s ease;
+}
+
+/* 🔥 HOVER STATE */
+.why-card:hover {
+    background-color: var(--primary);
+    transform: translateY(-6px);
+}
+
+.why-card:hover h5,
+.why-card:hover .why-text,
+.why-card:hover .why-link {
+    color: #ffffff;
+}
+
+.why-card:hover .why-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* =====================
+   TESTIMONIALS
+===================== */
+
+.testimonials-section {
+    background-color: var(--soft-bg);
+}
+
+/* Card */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Text */
+.testimonial-text {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Avatar */
+.testimonial-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Rating */
+.testimonial-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.testimonial-rating i {
+    font-size: 0.9rem;
+}
+
+
+/* =====================
+   PRICING SECTION
+===================== */
+
+.pricing-section {
+    background-color: #f8faf9;
+}
+
+/* Tabs */
+.pricing-tabs {
+    display: flex;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.pricing-tab {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #444;
+}
+
+.pricing-tab.active {
+    background-color: #f59e0b;
+    /* deep calm green like reference */
+    color: #fff;
+}
+
+/* Cards */
+.pricing-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+.pricing-card.featured {
+    background: #f59e0b;
+    transform: translateY(-10px);
+}
+
+/* Badges */
+.pricing-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: #f4f6f6;
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.featured-badge {
+    background: rgba(255, 255, 255, 0.138);
+    color: #fff;
+}
+
+/* Price */
+.price {
+    margin: 1rem 0;
+    font-weight: 700;
+}
+
+/* Features */
+.pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.pricing-features li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+
+/* =====================
+   FAQ SECTION
+===================== */
+
+.faq-section {
+    background-color: #f8faf9;
+}
+
+/* Tabs */
+.faq-tabs {
+    display: flex;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.faq-tab {
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+    cursor: pointer;
+}
+
+.faq-tab.active {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Content switching */
+.faq-content {
+    display: none;
+}
+
+.faq-content.active {
+    display: block;
+}
+
+/* Accordion */
+.accordion-item {
+    border: none;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.accordion-button {
+    background: #fff;
+    font-weight: 500;
+    color: #111;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #fff;
+    color: var(--primary);
+}
+
+.accordion-body {
+    background: #fff;
+    color: #555;
+}
+
+/* =====================
+   SERVICE AREAS
+===================== */
+
+.service-areas {
+    background-color: #f8faf9;
+}
+
+/* Left card */
+.areas-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.areas-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.areas-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.areas-list i {
+    color: var(--primary);
+}
+
+/* Map card */
+.map-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.map-card iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: none;
+}
+
+
+/* =====================
+   FOOTER
+===================== */
+
+.footer-section {
+    background-color: #f8fafd;
+    /* soft calm background like reference */
+}
+
+.footer-logo {
+    width: 150px;
+    height: auto;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: #444;
+    max-width: 320px;
+}
+
+.footer-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-newsletter input {
+    border-radius: 0.5rem;
+}
+
+.footer-socials a {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.footer-socials a:hover {
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* =====================
+   ABOUT PAGE
+===================== */
+
+.about-page {
+    background-color: #f8faf9;
+    /* soft neutral */
+}
+
+/* Page header */
+.about-page h1 span {
+    color: var(--primary);
+}
+
+/* Image placeholder (until real image is added) */
+.about-image-placeholder {
+    background: linear-gradient(135deg,
+            rgba(245, 158, 11, 0.08),
+            rgba(245, 158, 11, 0.15));
+    border-radius: 1rem;
+    height: 320px;
+    font-size: 0.9rem;
+}
+
+/* Mission & Values cards */
+.about-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Experience highlights */
+.about-page .text-primary {
+    color: var(--primary) !important;
+}
+
+/* Experience numbers spacing */
+.about-page h3.fw-bold {
+    margin-bottom: 0.25rem;
+}
+
+/* CTA polish */
+.about-page .btn-lg {
+    border-radius: 999px;
+    font-size: 1rem;
+}
+
+/* =====================
+   ABOUT IMAGE STYLING
+===================== */
+
+.about-image-placeholder {
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    height: 320px;
+    /* controls visual size */
+    background: #f8faf9;
+    /* fallback */
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* Image itself */
+.about-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* THIS is key */
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+/* Subtle hover zoom (desktop only) */
+@media (hover: hover) {
+    .about-image-placeholder:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* Optional soft overlay for polish */
+.about-image-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.12),
+            rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+/* =====================
+   SERVICES PAGE
+===================== */
+
+.services-page {
+    background-color: #f8faf9;
+    /* soft neutral like other sections */
+}
+
+/* ---------- SERVICES GRID CARDS ---------- */
+
+.service-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s ease;
+}
+
+.service-card i {
+    transition: color 0.35s ease;
+}
+
+.service-card p {
+    transition: color 0.35s ease;
+}
+
+/* 🔥 Hover → brand color */
+@media (hover: hover) {
+    .service-card:hover {
+        background-color: var(--primary);
+        transform: translateY(-6px);
+    }
+
+    .service-card:hover h5,
+    .service-card:hover p,
+    .service-card:hover i {
+        color: #ffffff !important;
+    }
+}
+
+/* ---------- SERVICE DETAIL SECTIONS ---------- */
+
+.service-detail {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+/* Lists inside details */
+.service-detail ul li {
+    margin-bottom: 0.4rem;
+}
+
+/* CTA buttons inside details */
+.service-detail .btn {
+    border-radius: 999px;
+    padding: 0.55rem 1.4rem;
+}
+
+/* Spacing rhythm */
+.service-detail:not(:last-child) {
+    margin-bottom: 3rem;
+}
+
+
+/* =====================
+   CONTACT PAGE
+===================== */
+
+.contact-page {
+    background-color: #f8faf9;
+    /* soft neutral like other pages */
+}
+
+/* ---------- CONTACT CARDS ---------- */
+
+.contact-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+/* Contact links */
+.contact-link {
+    color: #111;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    color: var(--primary);
+}
+
+/* ---------- FORM STYLING ---------- */
+
+.contact-page .form-control {
+    border-radius: 0.6rem;
+    border-color: #e5e7eb;
+}
+
+.contact-page .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.15rem rgba(245, 158, 11, 0.25);
+}
+
+/* Submit button */
+.contact-page .btn-primary {
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* ---------- MAP ---------- */
+
+.map-wrapper {
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 360px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+/* =====================
+   BOOKING PAGE
+===================== */
+
+.booking-page {
+    background-color: #f8faf9;
+    /* same soft neutral used site-wide */
+}
+
+/* ---------- FORM CARD ---------- */
+
+.booking-card {
+    background: #ffffff;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- FORM CONTROLS ---------- */
+
+.booking-page .form-control,
+.booking-page .form-select {
+    border-radius: 0.65rem;
+    border-color: #e5e7eb;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
+}
+
+.booking-page .form-control:focus,
+.booking-page .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.15rem rgba(245, 158, 11, 0.25);
+}
+
+/* Labels */
+.booking-page .form-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+
+.booking-page .btn-primary.btn-lg {
+    border-radius: 999px;
+    padding: 0.65rem 2rem;
+    font-size: 1rem;
+}
+
+/* ---------- SUCCESS MESSAGE ---------- */
+
+#successMessage {
+    background: rgba(245, 158, 11, 0.08);
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+/* ---------- CALL LINK ---------- */
+
+.booking-page a.text-primary {
+    text-decoration: none;
+}
+
+.booking-page a.text-primary:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================
+   EMERGENCY HERO
+===================== */
+
+.emergency-hero {
+    min-height: 85vh;
+    /* proper hero height */
+    background: #dc2626;
+    /* emergency red */
+    padding-top: 6rem;
+    /* space for fixed navbar */
+    padding-bottom: 4rem;
+}
+
+/* Constrain text width */
+.emergency-hero .col-lg-8 {
+    max-width: 720px;
+}
+
+/* Badge */
+.emergency-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Hero text rhythm */
+.emergency-hero h1 {
+    line-height: 1.2;
+}
+
+.emergency-hero p.lead {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =====================
+   PREMIUM ADDITIONS - HVAC SPECIFIC
+===================== */
+
+/* Service Area Badge */
+.service-area-badge {
+    background: linear-gradient(135deg, var(--primary) 0%, #e58f08 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Quick Quote Form */
+.quick-quote-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8faf9 100%);
+    border: 1px solid rgba(245, 158, 11, 0.1);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Click-to-call button premium */
+.call-button-premium {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.call-button-premium:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 30px -10px rgba(34, 197, 94, 0.3);
+}
+
+/* Service area grid */
+.area-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.area-item {
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.area-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(245, 158, 11, 0.2);
+}
+
+.area-item i {
+    color: var(--primary);
+}
+
+/* Emergency floating button */
+.emergency-floating {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: #dc2626;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px -5px rgba(220, 38, 38, 0.5);
+    z-index: 999;
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+.emergency-floating:hover {
+    transform: scale(1.1);
+    width: 180px;
+    border-radius: 999px;
+    gap: 0.5rem;
+}
+
+.emergency-floating:hover::after {
+    content: "24/7 Emergency";
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+/* Trust badges */
+.trust-badge {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.trust-badge:hover {
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px -10px rgba(245, 158, 11, 0.15);
+}
+
+.trust-badge i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* Mobile optimized touch targets */
+@media (max-width: 768px) {
+    .area-item {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+    
+    .trust-badge {
+        padding: 1rem;
+    }
+    
+    .quick-quote-card .form-control,
+    .quick-quote-card .form-select,
+    .quick-quote-card .btn {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+}
+
+/* Loading animation for quote form */
+.form-loading {
+    position: relative;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.form-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e5e7eb;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Service area section premium */
+.service-area-premium {
+    background: linear-gradient(135deg, #f8faf9 0%, #ffffff 100%);
+    border-radius: 2rem;
+    padding: 2rem;
+    border: 1px solid rgba(245, 158, 11, 0.1);
+}
+
+/* Quote form success animation */
+.quote-success {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #22c55e20 0%, #16a34a20 100%);
+    border-radius: 1rem;
+    border: 1px solid #22c55e;
+    animation: slideUp 0.5s ease;
+}
+
+.quote-success i {
+    font-size: 3rem;
+    color: #22c55e;
+    animation: bounce 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* HVAC-specific color accents */
+.ac-repair { color: #0ea5e9; }
+.heating-repair { color: #f97316; }
+.installation { color: #8b5cf6; }
+.maintenance { color: #10b981; }
+.emergency { color: #ef4444; }
+
+
+/* ======================
+   CHATBOT WIDGET
+====================== */
+
+#chat-toggle{
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background: var(--primary);
+    color: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    z-index:2000;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+#chat-window{
+    position: fixed;
+    bottom: 160px;
+    right: 20px;
+    width: 320px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.2);
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    z-index:2000;
+}
+
+.chat-header{
+    background:var(--primary);
+    color:#fff;
+    padding:12px;
+    font-weight:600;
+}
+
+.chat-messages{
+    padding:12px;
+    height:220px;
+    overflow-y:auto;
+}
+
+.bot-message{
+    background:#f3f4f6;
+    padding:8px 10px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.chat-options{
+    padding:10px;
+    display:grid;
+    gap:6px;
+}
+
+.chat-options button{
+    border:none;
+    background:#f3f4f6;
+    padding:8px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.chat-options button:hover{
+    background:var(--primary);
+    color:#fff;
+}

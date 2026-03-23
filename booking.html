@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Service | HVACPRO - Professional HVAC Services</title>
+    <meta name="description"
+        content="Schedule your HVAC service online. AC repair, heating repair, installation, and maintenance. Free quotes and 24/7 emergency support available.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e67e22',
+                        'primary-dark': '#b85c1a',
+                        'primary-light': '#f5b041',
+                        secondary: '#2c3e50',
+                        dark: '#1a1a2e',
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e67e22;
+            border-radius: 4px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .navbar-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        *:focus-visible {
+            outline: 2px solid #e67e22;
+            outline-offset: 2px;
+        }
+
+        .btn-loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid #fff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-800 bg-gray-50">
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between py-3 md:py-4">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="images/nav-logo.png" alt="HVACPRO" class="h-12 md:h-14 w-auto"
+                        onerror="this.src='https://placehold.co/200x60/e67e22/white?text=HVACPRO'">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Home</a>
+                    <a href="services.html"
+                        class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Services</a>
+                    <a href="about.html"
+                        class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">About</a>
+                    <a href="index.html#reviews"
+                        class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Reviews</a>
+                </div>
+
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:+1234567890"
+                        class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors">
+                        <i class="bi bi-telephone-fill text-primary"></i>
+                        <span class="font-medium">(123) 456-7890</span>
+                    </a>
+                    <a href="booking.html"
+                        class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-full font-medium transition-all hover:shadow-lg">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="bi bi-list text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-gray-100">
+                <div class="flex flex-col gap-3 pt-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-primary font-medium py-2">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2">About</a>
+                    <a href="index.html#reviews" class="text-gray-700 hover:text-primary font-medium py-2">Reviews</a>
+                    <div class="flex flex-col gap-2 pt-2">
+                        <a href="tel:+1234567890"
+                            class="flex items-center justify-center gap-2 bg-primary text-white px-4 py-3 rounded-full font-medium">
+                            <i class="bi bi-telephone-fill"></i>
+                            Call Now
+                        </a>
+                        <a href="booking.html"
+                            class="flex items-center justify-center gap-2 border border-primary text-primary px-4 py-3 rounded-full font-medium">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== BOOKING HEADER ===================== -->
+    <section class="pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-br from-primary/5 to-white">
+        <div class="container mx-auto px-4 md:px-6 text-center" data-aos="fade-up">
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Request a <span class="text-primary">Service</span>
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Fill out the form below and we'll contact you within 30 minutes to confirm your appointment.
+            </p>
+            <div class="flex items-center justify-center gap-4 mt-6">
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                    <i class="bi bi-check-circle-fill text-primary"></i>
+                    <span>Free Quote</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                    <i class="bi bi-check-circle-fill text-primary"></i>
+                    <span>Same-Day Service</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                    <i class="bi bi-check-circle-fill text-primary"></i>
+                    <span>Licensed Technicians</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== BOOKING FORM ===================== -->
+    <section class="py-12 pb-24">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+
+                <!-- Form Card -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden premium-card">
+                    <div class="bg-primary p-4 text-center">
+                        <h3 class="text-white font-bold text-xl">Schedule Your Appointment</h3>
+                        <p class="text-white/90 text-sm">Fill in your details and we'll get back to you shortly</p>
+                    </div>
+
+                    <form id="bookingForm" class="p-6 md:p-8 space-y-6" novalidate>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Full Name -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Full Name <span class="text-primary">*</span>
+                                </label>
+                                <input type="text" id="fullName" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                    placeholder="John Doe">
+                                <div class="error-message text-red-500 text-xs mt-1 hidden">Please enter your full name
+                                </div>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Phone Number <span class="text-primary">*</span>
+                                </label>
+                                <input type="tel" id="phone" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                    placeholder="(123) 456-7890">
+                                <div class="error-message text-red-500 text-xs mt-1 hidden">Please enter a valid phone
+                                    number</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Email Address -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Email Address
+                                </label>
+                                <input type="email" id="email"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                    placeholder="john@example.com">
+                                <div class="error-message text-red-500 text-xs mt-1 hidden">Please enter a valid email
+                                </div>
+                            </div>
+
+                            <!-- Service Type -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Service Type <span class="text-primary">*</span>
+                                </label>
+                                <select id="serviceType" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="">Select a service</option>
+                                    <option value="AC Repair">AC Repair</option>
+                                    <option value="Heating Repair">Heating Repair</option>
+                                    <option value="HVAC Installation">HVAC Installation</option>
+                                    <option value="Maintenance">Maintenance / Tune-Up</option>
+                                    <option value="Emergency Service">Emergency Service (24/7)</option>
+                                </select>
+                                <div class="error-message text-red-500 text-xs mt-1 hidden">Please select a service
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Preferred Date -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Preferred Date
+                                </label>
+                                <input type="date" id="preferredDate"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <p class="text-gray-400 text-xs mt-1">We'll confirm availability</p>
+                            </div>
+
+                            <!-- Preferred Time -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Preferred Time
+                                </label>
+                                <select id="preferredTime"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="">Any time</option>
+                                    <option value="8am-12pm">Morning (8am - 12pm)</option>
+                                    <option value="12pm-4pm">Afternoon (12pm - 4pm)</option>
+                                    <option value="4pm-8pm">Evening (4pm - 8pm)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Service Address -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Service Address <span class="text-primary">*</span>
+                            </label>
+                            <input type="text" id="address" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="Street address, city, ZIP code">
+                            <div class="error-message text-red-500 text-xs mt-1 hidden">Please enter your address</div>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">
+                                Describe Your Issue
+                            </label>
+                            <textarea id="message" rows="4"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="Please describe the problem you're experiencing..."></textarea>
+                        </div>
+
+                        <!-- Emergency Note -->
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-3">
+                            <i class="bi bi-exclamation-triangle-fill text-red-500 text-xl"></i>
+                            <div>
+                                <p class="text-sm font-semibold text-red-800">Emergency Service Available 24/7</p>
+                                <p class="text-sm text-red-700">For immediate assistance, call us directly at <a
+                                        href="tel:+1234567890" class="font-bold underline">(123) 456-7890</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn"
+                            class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-bold text-lg transition-all hover:shadow-lg flex items-center justify-center gap-2">
+                            <i class="bi bi-calendar-check"></i>
+                            Submit Request
+                        </button>
+
+                        <p class="text-center text-gray-500 text-xs">
+                            By submitting, you agree to our <a href="terms.html"
+                                class="text-primary hover:underline">Terms of Service</a> and <a href="privacy.html"
+                                class="text-primary hover:underline">Privacy Policy</a>.
+                            We'll never share your information.
+                        </p>
+
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="hidden p-8 text-center bg-green-50 border-t border-green-200">
+                        <i class="bi bi-check-circle-fill text-green-500 text-5xl mb-3 inline-block"></i>
+                        <h3 class="font-bold text-green-800 text-xl mb-2">Request Received! 🎉</h3>
+                        <p class="text-green-700 mb-2">Thank you for booking with HVACPRO.</p>
+                        <p class="text-green-600 text-sm">We'll contact you within <strong>30 minutes</strong> to
+                            confirm your appointment.</p>
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3 justify-center">
+                            <a href="tel:+1234567890"
+                                class="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-colors">
+                                <i class="bi bi-telephone-fill"></i>
+                                Call Us Now
+                            </a>
+                            <a href="index.html"
+                                class="inline-flex items-center justify-center gap-2 border border-green-600 text-green-700 px-6 py-2 rounded-full hover:bg-green-50 transition-colors">
+                                <i class="bi bi-house"></i>
+                                Back to Home
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Additional Info -->
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-white rounded-xl p-4 shadow-sm">
+                        <i class="bi bi-clock-history text-primary text-2xl mb-2 block"></i>
+                        <p class="font-semibold">Fast Response</p>
+                        <p class="text-sm text-gray-500">Within 30 minutes</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-sm">
+                        <i class="bi bi-shield-check text-primary text-2xl mb-2 block"></i>
+                        <p class="font-semibold">Licensed & Insured</p>
+                        <p class="text-sm text-gray-500">Certified technicians</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-sm">
+                        <i class="bi bi-cash-stack text-primary text-2xl mb-2 block"></i>
+                        <p class="font-semibold">Free Estimates</p>
+                        <p class="text-sm text-gray-500">No obligation quotes</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 md:px-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div>
+                    <img src="images/logo-white.svg" alt="HVACPRO" class="h-12 mb-4"
+                        onerror="this.style.display='none'">
+                    <p class="text-gray-400 text-sm">Expert HVAC services delivering comfort, safety, and reliability
+                        for homes and businesses.</p>
+                    <button onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                        class="mt-4 text-primary hover:text-primary-light text-sm flex items-center gap-1">Scroll to top
+                        ↑</button>
+                </div>
+
+                <div>
+                    <h6 class="font-bold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="index.html#services" class="hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="index.html#pricing" class="hover:text-primary transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="font-bold mb-4">Services</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="booking.html" class="hover:text-primary transition-colors">AC Repair</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-colors">Heating Repair</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-colors">HVAC Installation</a>
+                        </li>
+                        <li><a href="booking.html" class="hover:text-primary transition-colors">Emergency Service</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6 class="font-bold mb-4">Contact</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="bi bi-telephone text-primary"></i> <a
+                                href="tel:+1234567890" class="hover:text-primary">(123) 456-7890</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-envelope text-primary"></i> <a
+                                href="mailto:info@hvacpro.com" class="hover:text-primary">info@hvacpro.com</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> Los Angeles, CA
+                        </li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i
+                                class="bi bi-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i
+                                class="bi bi-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i
+                                class="bi bi-instagram text-xl"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center text-gray-500 text-sm pt-8 mt-8 border-t border-gray-800">
+                © 2026 HVACPRO. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ===================== MOBILE CALL BAR ===================== -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 md:hidden z-40 shadow-lg">
+        <a href="tel:+1234567890"
+            class="bg-primary hover:bg-primary-dark text-white w-full py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-colors">
+            <i class="bi bi-telephone-fill"></i>
+            Call Now: (123) 456-7890
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 800, once: true });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Close mobile menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Booking Form Handler
+        const bookingForm = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function showError(input, message) {
+            const errorDiv = input.parentElement.querySelector('.error-message');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            }
+            input.classList.add('border-red-500');
+            input.classList.remove('border-gray-300');
+        }
+
+        function hideError(input) {
+            const errorDiv = input.parentElement.querySelector('.error-message');
+            if (errorDiv) {
+                errorDiv.classList.add('hidden');
+            }
+            input.classList.remove('border-red-500');
+            input.classList.add('border-gray-300');
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^[\d\s\-\(\)]+$/;
+            const digits = phone.replace(/\D/g, '');
+            return phoneRegex.test(phone) && digits.length >= 10;
+        }
+
+        function validateEmail(email) {
+            if (!email) return true;
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate Full Name
+                const fullName = document.getElementById('fullName');
+                if (!fullName.value.trim()) {
+                    showError(fullName, 'Please enter your full name');
+                    isValid = false;
+                } else {
+                    hideError(fullName);
+                }
+
+                // Validate Phone
+                const phone = document.getElementById('phone');
+                if (!phone.value.trim() || !validatePhone(phone.value)) {
+                    showError(phone, 'Please enter a valid phone number (at least 10 digits)');
+                    isValid = false;
+                } else {
+                    hideError(phone);
+                }
+
+                // Validate Email (optional but if entered, must be valid)
+                const email = document.getElementById('email');
+                if (email.value.trim() && !validateEmail(email.value)) {
+                    showError(email, 'Please enter a valid email address');
+                    isValid = false;
+                } else {
+                    hideError(email);
+                }
+
+                // Validate Service Type
+                const serviceType = document.getElementById('serviceType');
+                if (!serviceType.value) {
+                    showError(serviceType, 'Please select a service');
+                    isValid = false;
+                } else {
+                    hideError(serviceType);
+                }
+
+                // Validate Address
+                const address = document.getElementById('address');
+                if (!address.value.trim()) {
+                    showError(address, 'Please enter your service address');
+                    isValid = false;
+                } else {
+                    hideError(address);
+                }
+
+                if (isValid) {
+                    // Show loading state
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Submitting...';
+
+                    // Simulate form submission (replace with actual API call)
+                    setTimeout(() => {
+                        submitBtn.classList.remove('btn-loading');
+
+                        // Hide form, show success message
+                        bookingForm.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+
+                        // Log form data (you can send to your backend here)
+                        const formData = {
+                            fullName: fullName.value,
+                            phone: phone.value,
+                            email: email.value,
+                            serviceType: serviceType.value,
+                            preferredDate: document.getElementById('preferredDate').value,
+                            preferredTime: document.getElementById('preferredTime').value,
+                            address: address.value,
+                            message: document.getElementById('message').value,
+                            timestamp: new Date().toISOString()
+                        };
+                        console.log('Booking submitted:', formData);
+
+                        // Optional: Send to your CRM/backend
+                        // fetch('/api/bookings', { method: 'POST', body: JSON.stringify(formData) });
+
+                    }, 1500);
+                }
+            });
+
+            // Real-time validation
+            const fullName = document.getElementById('fullName');
+            const phone = document.getElementById('phone');
+            const email = document.getElementById('email');
+            const serviceType = document.getElementById('serviceType');
+            const address = document.getElementById('address');
+
+            fullName.addEventListener('input', () => fullName.value.trim() ? hideError(fullName) : null);
+            phone.addEventListener('input', () => phone.value.trim() && validatePhone(phone.value) ? hideError(phone) : null);
+            email.addEventListener('input', () => !email.value.trim() || validateEmail(email.value) ? hideError(email) : null);
+            serviceType.addEventListener('change', () => serviceType.value ? hideError(serviceType) : null);
+            address.addEventListener('input', () => address.value.trim() ? hideError(address) : null);
+        }
+
+        // Set minimum date to today for date picker
+        const dateInput = document.getElementById('preferredDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    </script>
+</body>
+
+</html>

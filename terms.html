@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | HVACPRO - Legal Terms & Conditions</title>
+    <meta name="description" content="Read the Terms of Service for HVACPRO. Understand your rights, obligations, and our policies when using our HVAC services and website.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e67e22',
+                        'primary-dark': '#b85c1a',
+                        'primary-light': '#f5b041',
+                        secondary: '#2c3e50',
+                        dark: '#1a1a2e',
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e67e22;
+            border-radius: 4px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .navbar-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        *:focus-visible {
+            outline: 2px solid #e67e22;
+            outline-offset: 2px;
+        }
+        .legal-content h1, .legal-content h2, .legal-content h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .legal-content p, .legal-content li {
+            line-height: 1.7;
+        }
+        .legal-content a {
+            color: #e67e22;
+            text-decoration: none;
+        }
+        .legal-content a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-800 bg-gray-50">
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between py-3 md:py-4">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="images/nav-logo.png" alt="HVACPRO" class="h-12 md:h-14 w-auto" onerror="this.src='https://placehold.co/200x60/e67e22/white?text=HVACPRO'">
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">About</a>
+                    <a href="index.html#reviews" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Reviews</a>
+                </div>
+                
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:+1234567890" class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors">
+                        <i class="bi bi-telephone-fill text-primary"></i>
+                        <span class="font-medium">(123) 456-7890</span>
+                    </a>
+                    <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-full font-medium transition-all hover:shadow-lg">
+                        Get a Quote →
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="bi bi-list text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-gray-100">
+                <div class="flex flex-col gap-3 pt-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-primary font-medium py-2">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2">About</a>
+                    <a href="index.html#reviews" class="text-gray-700 hover:text-primary font-medium py-2">Reviews</a>
+                    <div class="flex flex-col gap-2 pt-2">
+                        <a href="tel:+1234567890" class="flex items-center justify-center gap-2 bg-primary text-white px-4 py-3 rounded-full font-medium">
+                            <i class="bi bi-telephone-fill"></i>
+                            Call Now
+                        </a>
+                        <a href="booking.html" class="flex items-center justify-center gap-2 border border-primary text-primary px-4 py-3 rounded-full font-medium">
+                            Get a Quote →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="pt-32 pb-12 md:pt-40 md:pb-16 bg-gradient-to-r from-primary/5 via-white to-primary/5">
+        <div class="container mx-auto px-4 md:px-6 text-center" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
+                <i class="bi bi-file-text"></i>
+                <span class="text-sm font-semibold">Legal Information</span>
+            </div>
+            <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+                Terms of <span class="text-primary">Service</span>
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Please read these terms carefully before using our services
+            </p>
+            <p class="text-gray-500 text-sm mt-4">
+                Last updated: March 23, 2026
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================== TERMS CONTENT ===================== -->
+    <section class="py-12 pb-24">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10 legal-content" data-aos="fade-up">
+                
+                <!-- Introduction -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">1. Introduction</h2>
+                    <p class="text-gray-600 mb-3">
+                        Welcome to HVACPRO ("Company," "we," "our," "us"). These Terms of Service ("Terms") govern your use of our website, services, and any related applications (collectively, the "Services").
+                    </p>
+                    <p class="text-gray-600">
+                        By accessing or using our Services, you agree to be bound by these Terms. If you disagree with any part of the terms, you may not access the Services.
+                    </p>
+                </div>
+                
+                <!-- Services Description -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">2. Our Services</h2>
+                    <p class="text-gray-600 mb-3">
+                        HVACPRO provides professional heating, ventilation, and air conditioning (HVAC) services including but not limited to:
+                    </p>
+                    <ul class="list-disc pl-6 text-gray-600 space-y-2 mb-3">
+                        <li>Air conditioning repair and maintenance</li>
+                        <li>Heating system repair and installation</li>
+                        <li>HVAC system installation and replacement</li>
+                        <li>Preventive maintenance programs</li>
+                        <li>24/7 emergency HVAC services</li>
+                        <li>Free estimates and consultations</li>
+                    </ul>
+                    <p class="text-gray-600">
+                        All services are provided by licensed, insured, and trained HVAC technicians.
+                    </p>
+                </div>
+                
+                <!-- Service Agreements -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">3. Service Agreements & Estimates</h2>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Free Estimates:</strong> We provide free estimates for HVAC services. Estimates are valid for 30 days from the date provided and may be subject to change based on actual conditions discovered during service.
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Service Confirmation:</strong> All services require confirmation before work begins. You will receive a service confirmation via phone, email, or text message.
+                    </p>
+                    <p class="text-gray-600">
+                        <strong class="font-semibold">Scope of Work:</strong> Any additional work not included in the original estimate will require your approval before proceeding.
+                    </p>
+                </div>
+                
+                <!-- Pricing & Payment -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">4. Pricing & Payment</h2>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Service Pricing:</strong> Our service prices are clearly communicated before work begins. Prices include labor and materials unless otherwise specified.
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Payment Methods:</strong> We accept cash, credit/debit cards, and other approved payment methods. Payment is due upon completion of services unless prior arrangements have been made.
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Deposits:</strong> For large installations or custom projects, a deposit may be required before work begins.
+                    </p>
+                    <p class="text-gray-600">
+                        <strong class="font-semibold">Late Payments:</strong> Late payments may be subject to additional fees. Accounts more than 30 days overdue may be referred to collections.
+                    </p>
+                </div>
+                
+                <!-- Cancellations & Rescheduling -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">5. Cancellations & Rescheduling</h2>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Free Cancellation:</strong> You may cancel or reschedule your service appointment free of charge with at least 24 hours notice.
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Late Cancellation:</strong> Cancellations with less than 24 hours notice may be subject to a cancellation fee of $50.
+                    </p>
+                    <p class="text-gray-600">
+                        <strong class="font-semibold">No-Show Policy:</strong> If our technician arrives and you are not present, a no-show fee of $75 may be charged.
+                    </p>
+                </div>
+                
+                <!-- Warranties -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">6. Warranties & Guarantees</h2>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Workmanship Warranty:</strong> We stand behind our work. All repairs and installations include a 90-day workmanship warranty.
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        <strong class="font-semibold">Manufacturer Warranties:</strong> New equipment installations carry manufacturer warranties that vary by product. We will provide documentation of all manufacturer warranties.
+                    </p>
+                    <p class="text-gray-600">
+                        <strong class="font-semibold">Satisfaction Guarantee:</strong> If you're not completely satisfied with our service, contact us within 7 days, and we'll make it right.
+                    </p>
+                </div>
+                
+                <!-- User Responsibilities -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">7. User Responsibilities</h2>
+                    <p class="text-gray-600 mb-3">
+                        When using our Services, you agree to:
+                    </p>
+                    <ul class="list-disc pl-6 text-gray-600 space-y-2 mb-3">
+                        <li>Provide accurate and complete information when booking services</li>
+                        <li>Ensure safe access to the work area (clear pathways, pet control, etc.)</li>
+                        <li>Notify us of any known hazards or special circumstances</li>
+                        <li>Pay all fees and charges associated with your service</li>
+                        <li>Use our Services only for lawful purposes</li>
+                    </ul>
+                </div>
+                
+                <!-- Limitation of Liability -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">8. Limitation of Liability</h2>
+                    <p class="text-gray-600 mb-3">
+                        To the maximum extent permitted by law, HVACPRO shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, goodwill, or other intangible losses, resulting from:
+                    </p>
+                    <ul class="list-disc pl-6 text-gray-600 space-y-2">
+                        <li>Your use or inability to use our Services</li>
+                        <li>Any conduct or content of any third party</li>
+                        <li>Unauthorized access, use, or alteration of your information</li>
+                        <li>Any other matter relating to our Services</li>
+                    </ul>
+                </div>
+                
+                <!-- Emergency Services -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">9. Emergency Services</h2>
+                    <p class="text-gray-600 mb-3">
+                        We offer 24/7 emergency HVAC services. Emergency service calls are prioritized and may incur additional after-hours fees. Emergency fees will be disclosed before service begins.
+                    </p>
+                    <p class="text-gray-600">
+                        For true emergencies involving gas leaks, electrical hazards, or immediate safety concerns, please call 911 before contacting us.
+                    </p>
+                </div>
+                
+                <!-- Privacy & Data -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">10. Privacy & Data Collection</h2>
+                    <p class="text-gray-600 mb-3">
+                        Your privacy is important to us. Our <a href="privacy.html" class="text-primary hover:underline">Privacy Policy</a> explains how we collect, use, and protect your information.
+                    </p>
+                    <p class="text-gray-600">
+                        By using our Services, you consent to the collection and use of information in accordance with our Privacy Policy.
+                    </p>
+                </div>
+                
+                <!-- Intellectual Property -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">11. Intellectual Property</h2>
+                    <p class="text-gray-600">
+                        All content on our website, including text, graphics, logos, images, and software, is the property of HVACPRO and protected by copyright and intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.
+                    </p>
+                </div>
+                
+                <!-- Modifications -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">12. Modifications to Terms</h2>
+                    <p class="text-gray-600">
+                        We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting. Your continued use of our Services after changes constitutes acceptance of the modified Terms.
+                    </p>
+                </div>
+                
+                <!-- Governing Law -->
+                <div class="mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">13. Governing Law</h2>
+                    <p class="text-gray-600">
+                        These Terms shall be governed by and construed in accordance with the laws of Nigeria, without regard to its conflict of law provisions. Any disputes arising under these Terms shall be resolved exclusively in the courts located in Nigeria.
+                    </p>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="mb-8 p-6 bg-gray-50 rounded-xl">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">14. Contact Us</h2>
+                    <p class="text-gray-600 mb-3">
+                        If you have any questions about these Terms, please contact us:
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center gap-2"><i class="bi bi-envelope text-primary"></i> <a href="mailto:legal@hvacpro.com" class="hover:text-primary">legal@hvacpro.com</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-telephone text-primary"></i> <a href="tel:+1234567890" class="hover:text-primary">(123) 456-7890</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> Los Angeles, CA</li>
+                    </ul>
+                </div>
+                
+                <!-- Acknowledgment -->
+                <div class="border-t border-gray-200 pt-6 mt-6 text-center">
+                    <p class="text-gray-500 text-sm">
+                        By using HVACPRO services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div>
+                    <img src="images/footer-nav.png" alt="HVACPRO" class="h-12 mb-4" onerror="this.style.display='none'">
+                    <p class="text-gray-400 text-sm">Expert HVAC services delivering comfort, safety, and reliability for homes and businesses.</p>
+                    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="mt-4 text-primary hover:text-primary-light text-sm flex items-center gap-1">Scroll to top ↑</button>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="booking.html" class="hover:text-primary transition-colors">Book Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Legal</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="terms.html" class="text-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Contact</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="bi bi-telephone text-primary"></i> <a href="tel:+1234567890" class="hover:text-primary">(123) 456-7890</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-envelope text-primary"></i> <a href="mailto:info@hvacpro.com" class="hover:text-primary">info@hvacpro.com</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> Los Angeles, CA</li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="text-center text-gray-500 text-sm pt-8 mt-8 border-t border-gray-800">
+                © 2026 HVACPRO. All rights reserved.
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- ===================== MOBILE CALL BAR ===================== -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 md:hidden z-40 shadow-lg">
+        <a href="tel:+1234567890" class="bg-primary hover:bg-primary-dark text-white w-full py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-colors">
+            <i class="bi bi-telephone-fill"></i>
+            Call Now: (123) 456-7890
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Close mobile menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>

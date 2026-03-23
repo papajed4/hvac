@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVAC Services | AC Repair, Heating, Installation & Maintenance | HVACPRO</title>
+    <meta name="description" content="Professional HVAC services including AC repair, heating repair, installation, and maintenance. Licensed technicians, 24/7 emergency support, free estimates.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e67e22',
+                        'primary-dark': '#b85c1a',
+                        'primary-light': '#f5b041',
+                        secondary: '#2c3e50',
+                        dark: '#1a1a2e',
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e67e22;
+            border-radius: 4px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .navbar-scrolled {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        *:focus-visible {
+            outline: 2px solid #e67e22;
+            outline-offset: 2px;
+        }
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+        .img-zoom {
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .img-zoom img {
+            transition: transform 0.6s ease;
+        }
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .service-icon {
+            background-color: #e67e22;
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-800 bg-gray-50">
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between py-3 md:py-4">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="images/nav-logo.png" alt="HVACPRO" class="h-12 md:h-14 w-auto" onerror="this.src='https://placehold.co/200x60/e67e22/white?text=HVACPRO'">
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Home</a>
+                    <a href="services.html" class="text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-0.5 after:bg-primary">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">About</a>
+                    <a href="index.html#reviews" class="text-gray-700 hover:text-primary font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Reviews</a>
+                </div>
+                
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:+1234567890" class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors">
+                        <i class="bi bi-telephone-fill text-primary"></i>
+                        <span class="font-medium">(123) 456-7890</span>
+                    </a>
+                    <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-full font-medium transition-all hover:shadow-lg">
+                        Get a Quote →
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="bi bi-list text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-gray-100">
+                <div class="flex flex-col gap-3 pt-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Home</a>
+                    <a href="services.html" class="text-primary font-medium py-2">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium py-2">About</a>
+                    <a href="index.html#reviews" class="text-gray-700 hover:text-primary font-medium py-2">Reviews</a>
+                    <div class="flex flex-col gap-2 pt-2">
+                        <a href="tel:+1234567890" class="flex items-center justify-center gap-2 bg-primary text-white px-4 py-3 rounded-full font-medium">
+                            <i class="bi bi-telephone-fill"></i>
+                            Call Now
+                        </a>
+                        <a href="booking.html" class="flex items-center justify-center gap-2 border border-primary text-primary px-4 py-3 rounded-full font-medium">
+                            Get a Quote →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-r from-primary/5 via-white to-primary/5">
+        <div class="container mx-auto px-4 md:px-6 text-center" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
+                <i class="bi bi-tools"></i>
+                <span class="text-sm font-semibold">What We Offer</span>
+            </div>
+            <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
+                Our <span class="text-primary">HVAC Services</span>
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Professional heating and cooling solutions tailored for your comfort and peace of mind
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================== SERVICES OVERVIEW GRID ===================== -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                
+                <a href="#ac-repair" class="service-card bg-white rounded-xl p-6 text-center shadow-lg premium-card border border-gray-100 transition-all no-underline group">
+                    <div class="service-icon w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 transition-all">
+                        <i class="bi bi-snow2 text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">AC Repair</h3>
+                    <p class="text-gray-500 text-sm">Fast & reliable cooling repair</p>
+                </a>
+                
+                <a href="#heating-repair" class="service-card bg-white rounded-xl p-6 text-center shadow-lg premium-card border border-gray-100 transition-all no-underline">
+                    <div class="service-icon w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 transition-all">
+                        <i class="bi bi-fire text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Heating Repair</h3>
+                    <p class="text-gray-500 text-sm">Stay warm all winter</p>
+                </a>
+                
+                <a href="#installation" class="service-card bg-white rounded-xl p-6 text-center shadow-lg premium-card border border-gray-100 transition-all no-underline">
+                    <div class="service-icon w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 transition-all">
+                        <i class="bi bi-tools text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Installation</h3>
+                    <p class="text-gray-500 text-sm">New system setup & replacement</p>
+                </a>
+                
+                <a href="#maintenance" class="service-card bg-white rounded-xl p-6 text-center shadow-lg premium-card border border-gray-100 transition-all no-underline">
+                    <div class="service-icon w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 transition-all">
+                        <i class="bi bi-gear-wide-connected text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Maintenance</h3>
+                    <p class="text-gray-500 text-sm">Preventive care plans</p>
+                </a>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ===================== AC REPAIR DETAIL ===================== -->
+    <section id="ac-repair" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <div class="flex-1 order-2 lg:order-1" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">
+                        <i class="bi bi-snow2"></i>
+                        <span class="text-xs font-semibold">Cooling Solutions</span>
+                    </div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Air Conditioning <span class="text-primary">Repair & Service</span>
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        When your AC stops working during a heatwave, you need fast, reliable service. Our certified technicians diagnose and repair all major AC brands and models with precision and care.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Refrigerant leak detection & repair</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Compressor & fan motor replacement</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Thermostat calibration & replacement</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Electrical component diagnostics</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Drain line clearing & maintenance</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-all">Schedule AC Repair →</a>
+                        <a href="tel:+1234567890" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-full font-medium transition-all">Emergency Call</a>
+                    </div>
+                </div>
+                
+                <div class="flex-1 order-1 lg:order-2" data-aos="fade-left">
+                    <div class="img-zoom rounded-2xl shadow-2xl">
+                        <img src="images/1.jpg" alt="AC Repair Service" class="w-full h-auto" onerror="this.src='https://placehold.co/600x500/e67e22/white?text=AC+Repair'">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HEATING REPAIR DETAIL ===================== -->
+    <section id="heating-repair" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <div class="flex-1" data-aos="fade-right">
+                    <div class="img-zoom rounded-2xl shadow-2xl">
+                        <img src="images/2.jpg" alt="Heating Repair Service" class="w-full h-auto" onerror="this.src='https://placehold.co/600x500/e67e22/white?text=Heating+Repair'">
+                    </div>
+                </div>
+                
+                <div class="flex-1" data-aos="fade-left">
+                    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">
+                        <i class="bi bi-fire"></i>
+                        <span class="text-xs font-semibold">Warmth When You Need It</span>
+                    </div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Heating <span class="text-primary">Repair & Service</span>
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Don't get left in the cold. Our heating experts diagnose and repair all types of heating systems, ensuring your home stays warm and comfortable throughout winter.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Furnace repair & replacement</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Heat pump services</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Boiler repair & maintenance</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Ignition & pilot light issues</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Thermostat & zone control</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-all">Schedule Heating Repair →</a>
+                        <a href="tel:+1234567890" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-full font-medium transition-all">Emergency Call</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INSTALLATION DETAIL ===================== -->
+    <section id="installation" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <div class="flex-1 order-2 lg:order-1" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">
+                        <i class="bi bi-tools"></i>
+                        <span class="text-xs font-semibold">New Systems</span>
+                    </div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        HVAC <span class="text-primary">Installation</span>
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Whether you're building a new home or replacing an outdated system, our expert technicians handle full HVAC installations with precision and efficiency.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Complete system replacement</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Energy-efficient upgrades</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Ductwork installation & repair</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Smart thermostat integration</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Free consultation & sizing</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-all">Get Installation Quote →</a>
+                        <a href="tel:+1234567890" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-full font-medium transition-all">Call for Consultation</a>
+                    </div>
+                </div>
+                
+                <div class="flex-1 order-1 lg:order-2" data-aos="fade-left">
+                    <div class="img-zoom rounded-2xl shadow-2xl">
+                        <img src="images/3.jpg" alt="HVAC Installation" class="w-full h-auto" onerror="this.src='https://placehold.co/600x500/e67e22/white?text=Installation'">
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MAINTENANCE DETAIL ===================== -->
+    <section id="maintenance" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <div class="flex-1" data-aos="fade-right">
+                    <div class="img-zoom rounded-2xl shadow-2xl">
+                        <img src="images/4.jpg" alt="HVAC Maintenance" class="w-full h-auto" onerror="this.src='https://placehold.co/600x500/e67e22/white?text=Maintenance'">
+                    </div>
+                </div>
+                
+                <div class="flex-1" data-aos="fade-left">
+                    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        <span class="text-xs font-semibold">Preventive Care</span>
+                    </div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Preventive <span class="text-primary">Maintenance</span>
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Regular maintenance is the key to extending your system's life and preventing costly breakdowns. Our comprehensive tune-up service keeps your HVAC running efficiently year-round.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Seasonal system tune-ups</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Filter replacement & cleaning</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Efficiency optimization</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Safety inspections</span></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check-circle-fill text-primary"></i> <span>Priority service for members</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="booking.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-all">Schedule Maintenance →</a>
+                        <a href="#pricing" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-full font-medium transition-all">View Plans</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EMERGENCY SERVICE SECTION ===================== -->
+    <section class="py-16 bg-gradient-to-r from-red-600 to-red-700 text-white">
+        <div class="container mx-auto px-4 md:px-6 text-center" data-aos="fade-up">
+            <i class="bi bi-exclamation-triangle-fill text-5xl mb-4 inline-block"></i>
+            <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">24/7 Emergency HVAC Service</h2>
+            <p class="text-white/90 text-lg max-w-2xl mx-auto mb-6">
+                No heat? No cooling? System failure? Our emergency technicians are available 24/7 to handle urgent HVAC issues.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+1234567890" class="bg-white text-red-600 hover:bg-gray-100 px-8 py-3 rounded-full font-bold transition-all">
+                    <i class="bi bi-telephone-fill me-2"></i>
+                    Call Now for Immediate Help
+                </a>
+                <a href="booking.html" class="border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-full font-bold transition-all">
+                    <i class="bi bi-chat-dots me-2"></i>
+                    Request Callback
+                </a>
+            </div>
+            <p class="text-white/80 text-sm mt-4">Licensed • Insured • Rapid Response • Available 24/7/365</p>
+        </div>
+    </section>
+
+    <!-- ===================== MAINTENANCE PLANS ===================== -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">
+                    <i class="bi bi-star-fill"></i>
+                    <span class="text-xs font-semibold">Protection Plans</span>
+                </div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Maintenance <span class="text-primary">Plans</span>
+                </h2>
+                <p class="text-gray-600">Keep your system running efficiently with our affordable maintenance plans</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg premium-card" data-aos="fade-up">
+                    <h3 class="font-bold text-xl text-center mb-2">Basic Plan</h3>
+                    <div class="text-center mb-4">
+                        <span class="text-4xl font-bold text-primary">$99</span>
+                        <span class="text-gray-500">/year</span>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> Annual system inspection</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> Filter replacement (1x)</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> Priority scheduling</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-x-lg text-gray-300"></i> <span class="text-gray-400">Emergency service discount</span></li>
+                    </ul>
+                    <a href="booking.html" class="block text-center border border-primary text-primary py-2 rounded-full hover:bg-primary hover:text-white transition-all">Choose Plan</a>
+                </div>
+                
+                <div class="bg-primary rounded-xl p-6 shadow-2xl premium-card transform scale-105 relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white text-primary px-4 py-1 rounded-full text-xs font-bold">Most Popular</div>
+                    <h3 class="font-bold text-xl text-center text-white mb-2">Plus Plan</h3>
+                    <div class="text-center mb-4">
+                        <span class="text-4xl font-bold text-white">$199</span>
+                        <span class="text-white/70">/year</span>
+                    </div>
+                    <ul class="space-y-2 mb-6 text-white">
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-white"></i> Bi-annual inspections</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-white"></i> Filter replacements (2x)</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-white"></i> Priority service + 24/7</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-white"></i> 15% off emergency repairs</li>
+                    </ul>
+                    <a href="booking.html" class="block text-center bg-white text-primary py-2 rounded-full hover:bg-gray-100 transition-all font-semibold">Choose Plan</a>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg premium-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="font-bold text-xl text-center mb-2">Premium Plan</h3>
+                    <div class="text-center mb-4">
+                        <span class="text-4xl font-bold text-primary">$299</span>
+                        <span class="text-gray-500">/year</span>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> Quarterly inspections</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> Filter replacements (4x)</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> VIP priority + 24/7 support</li>
+                        <li class="flex items-center gap-2 text-sm"><i class="bi bi-check-lg text-primary"></i> 25% off all repairs</li>
+                    </ul>
+                    <a href="booking.html" class="block text-center border border-primary text-primary py-2 rounded-full hover:bg-primary hover:text-white transition-all">Choose Plan</a>
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div>
+                    <img src="images/footer-nav.png" alt="HVACPRO" class="h-12 mb-4" onerror="this.style.display='none'">
+                    <p class="text-gray-400 text-sm">Expert HVAC services delivering comfort, safety, and reliability for homes and businesses.</p>
+                    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="mt-4 text-primary hover:text-primary-light text-sm flex items-center gap-1">Scroll to top ↑</button>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Quick Links</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="index.html#reviews" class="hover:text-primary transition-colors">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Our Services</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#ac-repair" class="hover:text-primary transition-colors">AC Repair</a></li>
+                        <li><a href="#heating-repair" class="hover:text-primary transition-colors">Heating Repair</a></li>
+                        <li><a href="#installation" class="hover:text-primary transition-colors">Installation</a></li>
+                        <li><a href="#maintenance" class="hover:text-primary transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="font-bold mb-4">Contact</h6>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="bi bi-telephone text-primary"></i> <a href="tel:+1234567890" class="hover:text-primary">(123) 456-7890</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-envelope text-primary"></i> <a href="mailto:info@hvacpro.com" class="hover:text-primary">info@hvacpro.com</a></li>
+                        <li class="flex items-center gap-2"><i class="bi bi-geo-alt text-primary"></i> Los Angeles, CA</li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="bi bi-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="text-center text-gray-500 text-sm pt-8 mt-8 border-t border-gray-800">
+                © 2026 HVACPRO. All rights reserved.
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- ===================== MOBILE CALL BAR ===================== -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 md:hidden z-40 shadow-lg">
+        <a href="tel:+1234567890" class="bg-primary hover:bg-primary-dark text-white w-full py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-colors">
+            <i class="bi bi-telephone-fill"></i>
+            Call Now: (123) 456-7890
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Close mobile menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#' && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
